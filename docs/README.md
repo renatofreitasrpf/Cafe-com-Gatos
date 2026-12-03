@@ -1,8 +1,13 @@
 # Café com Gatos
 
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](../LICENSE)
+[![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-2EA44F.svg)](https://renatofreitasrpf.github.io/Cafe-com-Gatos/)
+
 Cafeteria fictícia com gatos, feita como mostruário de front-end. É HTML, CSS e
 JavaScript puros: sem framework, sem build, sem nenhuma dependência para rodar.
 Basta abrir o `index.html`.
+
+**Demo:** https://renatofreitasrpf.github.io/Cafe-com-Gatos/
 
 ![Página inicial do Café com Gatos](assets/images/cafeteria-com-gatos-slideshow01.jpg)
 
