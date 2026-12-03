@@ -1,0 +1,50 @@
+name: Validate static site
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          test -f docs/index.html
+          test -f docs/css/style.css
+          test -f docs/js/home.js
+
+      - name: Check broken local paths
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path("docs")
+          missing = []
+          pattern = re.compile(r'(?:href|src)="([^"#?]+)"')
+
+          for html_file in root.rglob("*.html"):
+              for relative in pattern.findall(html_file.read_text(encoding="utf-8")):
+                  if "://" in relative:
+                      continue
+                  target = (html_file.parent / relative).resolve()
+                  if not target.exists():
+                      missing.append(f"{html_file}: {relative}")
+
+          if missing:
+              raise SystemExit("Broken local paths:\n" + "\n".join(missing))
+
+          print("All local HTML paths are valid.")
+          PY
