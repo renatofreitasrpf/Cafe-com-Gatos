@@ -1,6 +1,6 @@
 # Café com Gatos
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](../LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-yellow.svg)](../LICENSE)
 [![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-2EA44F.svg)](https://renatofreitasrpf.github.io/Cafe-com-Gatos/)
 
 Cafeteria fictícia com gatos, feita como mostruário de front-end. É HTML, CSS e
@@ -121,4 +121,4 @@ nenhum dado sai do navegador. Ligar isso a um serviço real está na lista abaix
 
 ## Licença
 
-Apache 2.0. Consulte [LICENSE](../LICENSE).
+MIT. Consulte [LICENSE](../LICENSE).
